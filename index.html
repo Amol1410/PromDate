@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Prom date 💌</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', cursive;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff9a9e, rgb(249, 116, 116));
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      animation: fadeIn 0.7s ease;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      margin: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: white;
+      color: #f67f95;
+      position: relative;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: float 6s infinite;
+    }
+
+    @keyframes float {
+      from {transform: translateY(0); opacity: 1;}
+      to {transform: translateY(-100vh); opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<!-- Page 1 -->
+<div class="card" id="page1">
+  <h1>Hey Taara 💕</h1>
+  <img src="./1.jpeg">
+  <p>Can I ask you something important?</p>
+  <button class="yes" onclick="nextPage(1)">Of course 😍</button>
+</div>
+
+<!-- Page 2 -->
+<div class="card hidden" id="page2">
+  <h1>Quick Question 🤔</h1>
+  <img src="./2.jpeg">
+  <p>Do you like surprises?</p>
+  <button class="yes" onclick="nextPage(2)">Yes 😄</button>
+  <button class="no" onclick="moveNo(this)">No 🙄</button>
+</div>
+
+<!-- Page 3 -->
+<div class="card hidden" id="page3">
+  <h1>Be Honest 💭</h1>
+  <img src="./3.jpeg">
+  <p>Do you like spending time with me?</p>
+  <button class="yes" onclick="nextPage(3)">Obviously 💖</button>
+  <button class="no" onclick="moveNo(this)">Hmm…</button>
+</div>
+
+<!-- Page 4 -->
+<div class="card hidden" id="page4">
+  <h1>The Big Question 💘</h1>
+  <img src="./4.jpeg">
+  <p>Will you be my Prom Date??</p>
+  <button class="yes" onclick="finalYes()">YES 💍</button>
+  <button class="no" onclick="moveNo(this)">No 😶</button>
+</div>
+
+<!-- Final Page -->
+<div class="card hidden" id="page5">
+  <h1>YAYYYY 🎉💖</h1>
+  <img src="./5.jpeg">
+  <p>You just made my heart very happy 🥰<br>My Bachhu ❤️</p>
+</div>
+
+<script>
+  function nextPage(page) {
+    document.getElementById(`page${page}`).classList.add("hidden");
+    document.getElementById(`page${page + 1}`).classList.remove("hidden");
+  }
+
+  function finalYes() {
+    document.getElementById("page4").classList.add("hidden");
+    document.getElementById("page5").classList.remove("hidden");
+  }
+
+  function moveNo(btn) {
+    btn.style.transform =
+      `translate(${Math.random()*200 - 100}px, ${Math.random()*200 - 100}px)`;
+  }
+
+  // Floating hearts generator
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 500);
+</script>
+
+</body>
+</html>
